@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101c2c"><title>LeadScope | Business Lead Discovery</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand-mark">LS</div><div class="brand-name">LeadScope<span>BUSINESS INTELLIGENCE</span></div>
+    <nav><a class="nav-active" href="#discover">⌕ <span>Discover leads</span></a><a href="#results">▤ <span>Lead workspace</span></a><a href="#history">◷ <span>Search history</span></a></nav>
+    <div class="sidebar-note"><strong>Evidence first</strong><p>Every lead keeps its source. Missing contact details are never guessed.</p></div>
+    <div class="sidebar-foot">LOCAL MVP · v2.1</div>
+  </aside>
+  <main class="main-content">
+    <header class="topbar"><div><div class="eyebrow">BUSINESS DEVELOPMENT / LEAD INTELLIGENCE</div><h1>Business Lead Discovery</h1><p>Find, qualify and manage location-based business prospects.</p></div><div class="top-chip"><span class="pulse"></span> Local workspace</div></header>
+    <section class="workflow" aria-label="Workflow"><div class="step current"><b>01</b><span>Discover</span></div><i></i><div class="step"><b>02</b><span>Review evidence</span></div><i></i><div class="step"><b>03</b><span>Enrich contacts</span></div><i></i><div class="step"><b>04</b><span>Export leads</span></div></section>
+    <section class="panel search-panel" id="discover"><div class="section-heading"><div><div class="eyebrow">START A NEW SEARCH</div><h2>Find businesses by location and service</h2><p>Search public business listings and assess their relevance.</p></div><span class="step-tag">STEP 01</span></div>
+      <form id="searchForm"><div class="form-grid">
+        <label>Location<input id="location" type="text" placeholder="Vellore, Tamil Nadu" required minlength="2"></label>
+        <label>Product / service<input id="service" type="text" placeholder="Website development" required></label>
+        <label>Business category<select id="category"><option value="">Any category</option><option>Education</option><option>Healthcare</option><option>Retail</option><option>Food</option><option>Professional Services</option><option>Automotive</option><option>Hospitality</option></select></label>
+        <label>Radius (km)<input id="radius" type="number" min="1" max="50" value="10"></label>
+      </div><label>Additional keywords<input id="keywords" type="text" placeholder="engineering college, school (comma separated)"></label>
+      <div class="form-actions"><button id="searchButton" class="primary" type="submit">⌕ &nbsp; Search businesses</button><span class="helper">Results depend on available public source data.</span></div></form><p id="message" role="status"></p>
+    </section>
+    <section class="stats-grid"><article class="stat-card"><span>LEADS IN VIEW</span><strong id="statLeads">—</strong><small>Current result set</small></article><article class="stat-card"><span>CONTACT DETAILS</span><strong id="statContacts">—</strong><small>Phone or email available</small></article><article class="stat-card"><span>GSTIN RECORDED</span><strong id="statGst">—</strong><small>Manually entered or sourced</small></article><article class="stat-card"><span>VERIFIED BUSINESSES</span><strong id="statVerified">—</strong><small>Business identity status</small></article></section>
+    <section class="panel" id="results"><div class="section-heading results-heading"><div><div class="eyebrow">STEP 02 · REVIEW</div><h2>Lead workspace <span id="resultCount" class="count-pill">0</span></h2><p>Select a business to inspect its evidence and contact details.</p></div><div class="toolbar-actions"><button id="refreshButton" class="secondary" type="button">↻ Refresh</button><button id="exportButton" class="primary" type="button">↓ Export selected</button></div></div>
+      <div class="map-wrap"><div id="map"></div></div><div class="table-wrap"><table><thead><tr><th>Select</th><th>Business</th><th>Category</th><th>Distance</th><th>Score</th><th>Business status</th><th>Contact</th><th>GSTIN</th></tr></thead><tbody id="resultsBody"></tbody></table></div>
+    </section>
+    <section class="panel" id="detailsPanel"><div class="section-heading"><div><div class="eyebrow">STEP 03 · ENRICH</div><h2>Business profile & contact enrichment</h2><p>Save public contact details and GST information with source evidence.</p></div><span class="step-tag">CONTACT + GST</span></div>
+      <div id="leadDetails" class="empty-state">Select a business from the lead workspace to view its profile.</div>
+      <form id="complianceForm" class="enrichment-form" hidden><input id="selectedLeadId" type="hidden"><div class="form-section-title">Business contact information</div><div class="form-grid"><label>Phone number<input id="contactPhone" type="tel" maxlength="50" placeholder="Public business phone"></label><label>Email address<input id="contactEmail" type="email" maxlength="255" placeholder="Public business email"></label><label class="wide-field">Contact source URL<input id="contactSourceUrl" type="url" maxlength="1200" placeholder="Public page or business website where contact was found"></label></div>
+        <div class="form-section-title">GST registration information</div><div class="form-grid"><label>GSTIN (15 characters)<input id="gstin" type="text" maxlength="15" placeholder="Enter GSTIN" autocapitalize="characters"></label><label>GST registration status<select id="gstStatus"><option value="">Not known</option><option>Active</option><option>Cancelled</option><option>Suspended</option><option>Not found</option><option>Other / unclear</option></select></label><label>Legal business name<input id="gstLegalName" type="text" maxlength="300" placeholder="As shown on GST portal"></label><label>Trade name<input id="gstTradeName" type="text" maxlength="300" placeholder="As shown on GST portal"></label></div>
+        <label>GST source URL<input id="gstSourceUrl" type="url" maxlength="1200" placeholder="https://www.gst.gov.in/..."></label><label class="confirm-line"><input id="officialPortalChecked" type="checkbox"> I checked this GSTIN and the displayed details on the official GST portal.</label><div class="form-actions"><button class="primary" id="saveComplianceButton" type="submit">Save contact & GST details</button><span class="helper">GSTIN format validation is not proof of registration. Verification is recorded only after the official-check confirmation.</span></div><p id="complianceMessage" role="status"></p></form>
+    </section>
+    <section class="panel import-panel"><div><div class="eyebrow">OPTIONAL DATA SOURCE</div><h2>Import an approved CSV dataset</h2><p>Required: name, latitude, longitude. Optional: category, location, website, phone, email, source_url.</p></div><div class="import-row"><input id="csvFile" type="file" accept=".csv,text/csv"><button id="importButton" class="secondary" type="button">Import CSV</button></div><p id="importMessage" role="status"></p></section>
+    <section class="panel" id="history"><div class="section-heading"><div><div class="eyebrow">ACTIVITY</div><h2>Recent search history</h2></div></div><ul id="historyList"><li>No searches yet</li></ul></section>
+    <footer>LeadScope · Evidence-based business discovery · OpenStreetMap attribution is shown on the map.</footer>
+  </main>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="/app.js"></script>
+</body></html>
